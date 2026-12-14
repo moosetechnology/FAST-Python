@@ -2,10 +2,16 @@
 ## Relations
 ======================
 
+### Parents
+| Relation | Origin | Opposite | Type | Comment |
+|---|
+| `genericParent` | `FASTPyEntity` | `genericChildren` | `FASTPyEntity` | |
+
 ### Children
 | Relation | Origin | Opposite | Type | Comment |
 |---|
 | `comments` | `FASTTWithComments` | `container` | `FASTTComment` | list of comments defined in the entity|
+| `genericChildren` | `FASTPyEntity` | `genericParent` | `FASTPyEntity` | |
 
 
 ## Properties
@@ -22,6 +28,10 @@ Class {
 	#superclass : 'MooseEntity',
 	#traits : 'FASTTEntity + FASTTWithComments',
 	#classTraits : 'FASTTEntity classTrait + FASTTWithComments classTrait',
+	#instVars : [
+		'#genericChildren => FMMany type: #FASTPyEntity opposite: #genericParent',
+		'#genericParent => FMOne type: #FASTPyEntity opposite: #genericChildren'
+	],
 	#category : 'FAST-Python-Model-Entities',
 	#package : 'FAST-Python-Model',
 	#tag : 'Entities'
@@ -51,6 +61,14 @@ FASTPyEntity class >> metamodel [
 	<ignoreForCoverage>
 	<generated>
 	^ FASTPyModel metamodel
+]
+
+{ #category : 'adding' }
+FASTPyEntity >> addGenericChild: anObject [
+
+	<ignoreForCoverage>
+	<generated>
+	^ self genericChildren add: anObject
 ]
 
 { #category : 'accessing' }
@@ -100,6 +118,41 @@ FASTPyEntity >> canBeVariable [
 	<ignoreForCoverage>
 	<generated>
 	^ false
+]
+
+{ #category : 'accessing' }
+FASTPyEntity >> genericChildren [
+	"Relation named: #genericChildren type: #FASTPyEntity opposite: #genericParent"
+
+	<ignoreForCoverage>
+	<generated>
+	^ genericChildren
+]
+
+{ #category : 'accessing' }
+FASTPyEntity >> genericChildren: anObject [
+
+	<ignoreForCoverage>
+	<generated>
+	genericChildren value: anObject
+]
+
+{ #category : 'accessing' }
+FASTPyEntity >> genericParent [
+	"Relation named: #genericParent type: #FASTPyEntity opposite: #genericChildren"
+
+	<ignoreForCoverage>
+	<generated>
+	<container>
+	^ genericParent
+]
+
+{ #category : 'accessing' }
+FASTPyEntity >> genericParent: anObject [
+
+	<ignoreForCoverage>
+	<generated>
+	genericParent := anObject
 ]
 
 { #category : 'testing' }

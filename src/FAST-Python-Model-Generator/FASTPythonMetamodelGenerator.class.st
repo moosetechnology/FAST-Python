@@ -709,7 +709,7 @@ FASTPythonMetamodelGenerator >> defineProperties [
 FASTPythonMetamodelGenerator >> defineRelations [
 
 	super defineRelations.
-	
+
 	(assignment property: #left) <>- (tAssignable property: #parentAssignmentLeft).
 	(assignment property: #right) <>- (expression property: #parentAssignmentRight).
 	(assignment property: #type) <>- (type property: #parentAssignment).
@@ -723,21 +723,22 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	((attribute property: #value) comment:
 		 'I am the receiver of the attribute. I can be multiple things such as a variable, a call, another attribute access, a primitive type, a subscript...')
-	<>- ((expression property: #parentAttributeObject) comment: 'My parent if I define the object of an attribute access (if it''s the case).').
+	<>- ((expression property: #parentAttributeObject) comment:
+			 'My parent if I define the object of an attribute access (if it''s the case).').
 
 	(await property: #expression) <>- (tAwaitable property: #parentAwait).
 
 	((call property: #callee) comment:
 		 'I represent what is called. Can be a class for an instantiation. A function invocation. A method invocation. The call of the return of a call. The call of something invoked from an array access...')
 	<>- ((tCallable property: #caller) comment: 'The call entity calling me (if it''s the case)').
-	
-	(caseClause property: #pattern) <>-(tPattern property: #parentCaseClause).
-	
+
+	(caseClause property: #pattern) <>- (tPattern property: #parentCaseClause).
+
 	(chevron property: #expression) <>- (expression property: #parentChevron).
-	
+
 	(classDefinition property: #superclasses) <>-* (tSuperclass property: #parentClassDefinition).
 	(classDefinition property: #keywords) <>-* (keywordArgument property: #parentClassDefinition).
-	
+
 	(classPattern property: #elements) <>-* (tClassPatternElement property: #parentClassPattern).
 
 	((collectionInitializer property: #initializers) comment: 'Each initializer defines one element.')
@@ -746,7 +747,7 @@ FASTPythonMetamodelGenerator >> defineRelations [
 	((comparisonOperator property: #operands) comment:
 		 'List of the operands of the comparison operands. For example if we have `a == b != c`, it will be a, b and c.')
 	<>-* ((expression property: #parentComparisonOperator) comment: 'Parent comparison expression of which I am.').
-	
+
 	(comprehension property: #body) <>- (expression property: #parentComprehensionBody).
 	(comprehension property: #forClauses) <>-* (expression property: #parentComprehensionForClause).
 	(comprehension property: #conditions) <>-* (expression property: #parentComprehensionCondition).
@@ -755,7 +756,7 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	(conditionalExpression property: #thenExpression) <>- (expression property: #parentConditionalExpressionThen).
 	(conditionalExpression property: #elseExpression) <>- (expression property: #parentConditionalExpressionElse).
-	
+
 	(constrainedType property: #type) <>- (type property: #parentContrainedType).
 	(constrainedType property: #bound) <>- (type property: #parentContrainedTypeBound).
 
@@ -763,9 +764,9 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	((deleteStatement property: #expression) comment: 'The expression to apply the delete on')
 	<>- ((tDeletable property: #parentDeleteStatement) comment: 'The delete statement that own the expression (if it''s the case)').
-	
+
 	(exceptClause property: #expression) <>- (expression property: #parentExceptClause). "We could point less things than expression, but in reality in Python any expression can be provided. It will just end up in runtime error."
-	
+
 	(execStatement property: #code) <>- (tExecutable property: #parentExecStatement).
 	(execStatement property: #scopes) <>-* (expression property: #parentExecStatementScopes).
 
@@ -776,11 +777,11 @@ FASTPythonMetamodelGenerator >> defineRelations [
 	<>- ((expression property: #parentForStatementRight) comment: 'The for statement right owner (if possible)').
 	((forStatement property: #left) comment: 'The identifier of the created local variable or tuple')
 	<>- ((expression property: #parentForStatementLeft) comment: 'The for statement left owner (if possible)').
-	
+
 	(functionDefinition property: #returnType) <>- (type property: #parentFunctionDefinition).
 
 	(genericType property: #arguments) <>-* (type property: #parentGenericTypeArgument).
-	
+
 	((globalStatement property: #variables) comment: 'The variables scoped')
 	<>-* ((variable property: #parentGlobalStatement) comment: 'The global statement defining my scope (if it''s the case)').
 
@@ -800,31 +801,31 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	((keywordArgument property: #value) comment: 'The value of the keyword argument.')
 	<>- ((expression property: #parentKeywordArgument) comment: 'Keyword argument from which I am the value (if it''s the case)').
-	
+
 	(keywordPattern property: #value) <>- (tPattern property: #parentKeywordPatternValue).
 
 	(lambda property: #expression) <>- (expression property: #parentLambda).
-	
+
 	(matchStatement property: #subject) <>- (expression property: #parentMatchStatement).
 	(matchStatement property: #cases) <>-* (caseClause property: #parentMatchStatement).
-	
+
 	(methodDefinition property: #returnType) <>- (type property: #parentMethodDefinition).
-	
+
 	(namedExpression property: #value) <>- (expression property: #parentWalrus).
-	
+
 	((nonlocalStatement property: #variables) comment: 'The variables scoped')
 	<>-* ((variable property: #parentNonlocalStatement) comment: 'The global statement defining my scope (if it''s the case)').
 
 	(pair property: #key) <>- (expression property: #parentPairKey).
 
 	(pair property: #value) <>- (expression property: #parentPairValuer).
-	
+
 	(parameter property: #type) <>- (type property: #parentParameter).
 	(parameter property: #defaultValue) <>- (expression property: #parentDefaultParameterValue).
 
 	(printStatement property: #expressions) <>-* (expression property: #prarentPrintStatement).
-	(printStatement property: #redirection) <>- (chevron property: #parentPrintStatement). 
-	
+	(printStatement property: #redirection) <>- (chevron property: #parentPrintStatement).
+
 	(raiseStatement property: #exception) <>- (tRaised property: #parentRaiseStatement).
 
 	(splat property: #expression) <>- (tSplatExpression property: #parentSplat).
@@ -835,37 +836,42 @@ FASTPythonMetamodelGenerator >> defineRelations [
 	(string property: #interpolations) <>-* (interpolation property: #parentString).
 
 	((subscript property: #value) comment: 'The receiver of the subscript')
-	<>- ((expression property: #parentSubscriptValue) comment: 'My parent if I define the receiver of a subscript (if it''s the case).').
+	<>-
+	((expression property: #parentSubscriptValue) comment: 'My parent if I define the receiver of a subscript (if it''s the case).').
 	((subscript property: #indices) comment: 'The elements defining the indices to select in a subscript.')
-	<>-* ((tSliceIndex property: #parentSubscriptIndex) comment: 'My parent if I am defining an index to select of a subscript (if it''s the case)').
+	<>-* ((tSliceIndex property: #parentSubscriptIndex) comment:
+			 'My parent if I am defining an index to select of a subscript (if it''s the case)').
 
 	(tDefinition property: #decorators) <>-* (decorator property: #parentDefinition).
-	
+
 	(tryStatement property: #excepts) <>-* (exceptClause property: #parentTryStatement).
 
 	(splatParameter property: #target) <>- (tSplatParameterTarget property: #parentSplatParameter).
 
 	((tUnaryOperator property: #argument) comment: 'Expression influanced by the unary operator..')
 	<>- ((expression property: #parentUnaryOperator) comment: 'Parent unary operator in which I am.').
-	
+
 	(type property: #content) <>- (tTypeContent property: #parentType).
-	
+
 	(typeAliasStatement property: #left) <>- (type property: #parentyTypeAliasStatementAlias).
 	(typeAliasStatement property: #right) <>- (type property: #parentyTypeAliasStatementType).
-	
+
 	(tryStatement property: #finally) <>- (finallyClause property: #parentTryStatement).
 
 	(tWithElseClause property: #elseClause) <>- (elseClause property: #parentIfStatement).
-	
+
 	(tWithTypeParameters property: #typeParameters) <>-* (type property: #parentWithTypeParameters).
-	
+
 	(unionPattern property: #members) <>-* (tPattern property: #parentUnionPattern).
-	
+
 	(unionType property: #types) <>-* (type property: #parentUnionType).
 
 	(withStatement property: #items) <>-* (tWithStatementItem property: #parentWithStatementItem).
-	
-	(yield property: #expression) <>- (expression property: #parentYield)
+
+	(yield property: #expression) <>- (expression property: #parentYield).
+
+	"--- Generic tree structure ---"
+	(entity property: #genericChildren) <>-* (entity property: #genericParent)
 ]
 
 { #category : 'definition' }
