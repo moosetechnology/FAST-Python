@@ -710,6 +710,8 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	super defineRelations.
 
+	(entity property: #genericChildren) <>-* (entity property: #genericParent).
+
 	(assignment property: #left) <>- (tAssignable property: #parentAssignmentLeft).
 	(assignment property: #right) <>- (expression property: #parentAssignmentRight).
 	(assignment property: #type) <>- (type property: #parentAssignment).
@@ -868,10 +870,7 @@ FASTPythonMetamodelGenerator >> defineRelations [
 
 	(withStatement property: #items) <>-* (tWithStatementItem property: #parentWithStatementItem).
 
-	(yield property: #expression) <>- (expression property: #parentYield).
-
-	"--- Generic tree structure ---"
-	(entity property: #genericChildren) <>-* (entity property: #genericParent)
+	(yield property: #expression) <>- (expression property: #parentYield)
 ]
 
 { #category : 'definition' }
