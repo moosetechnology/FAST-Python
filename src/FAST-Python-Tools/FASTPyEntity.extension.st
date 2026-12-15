@@ -224,8 +224,6 @@ FASTPyEntity >> selfOrTopmostAssignableCollection [
 	[ node collectionInitializer isNotNil and: [ node collectionInitializer isTuple or: [ node collectionInitializer isList ] ] ] whileTrue: [
 		node := node collectionInitializer ].
 
-	node parentSplat ifNotNil: [ :splat | ^ splat selfOrTopmostAssignableCollection ].
-
 	^ node
 ]
 
