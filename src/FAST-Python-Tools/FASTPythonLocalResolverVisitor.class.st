@@ -81,7 +81,7 @@ FASTPythonLocalResolverVisitor >> ensureDeclarationOf: aName declaration: aFASTN
 	^ scope
 		  at: aName
 		  ifPresent: [ :declaration |
-				  ((declaration respondsTo: #localResolverKind) not or: [ declaration localResolverKind = aFASTNode localResolverKind ])
+				  (declaration isNonLocalDeclaration or: [ declaration localResolverKind = aFASTNode localResolverKind ])
 					  ifTrue: [ ^ declaration ]
 					  ifFalse: [
 							  declaration shadowedBy: aFASTNode.
