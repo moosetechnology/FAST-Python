@@ -382,7 +382,9 @@ FASTPyTVisitor >> visitFASTPyEntity: anEntity [
 	<ignoreForCoverage>
 	<generated>
 	self visitFASTTEntity: anEntity.
-	self visitFASTTWithComments: anEntity
+	self visitFASTTWithComments: anEntity.
+
+	self visitCollection: anEntity genericChildren
 ]
 
 { #category : 'visiting' }

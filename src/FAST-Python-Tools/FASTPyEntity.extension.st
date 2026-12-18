@@ -221,10 +221,10 @@ FASTPyEntity >> selfOrTopmostAssignableCollection [
 	| node |
 	"If I am a variable defined in tuples, I should return the node initializing this tuple. Can be recursive (tuple in tuple)"
 	node := self.
-	[ node collectionInitializer isNotNil and: [ node collectionInitializer isTuple or: [ node collectionInitializer isList ] ] ] whileTrue: [
-		node := node collectionInitializer ].
+	[ node collectionInitializer isNotNil and: [ node collectionInitializer isTuple or: [ node collectionInitializer isList ] ] ]
+		whileTrue: [ node := node collectionInitializer ].
 
-	node parentSplat ifNotNil: [ :splat | ^ splat selfOrTopmostAssignableCollection ].
+	node parentSplat ifNotNil: [ :splat | splat collectionInitializer ifNotNil: [ ^ splat selfOrTopmostAssignableCollection ] ].
 
 	^ node
 ]
